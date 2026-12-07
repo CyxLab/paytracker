@@ -18,9 +18,9 @@
 	<description>PayTrack - Multi-tenant Invoicing and Collections Platform</description>
 
 	<properties>
-		<java.version>25</java.version>
+		<java.version>21</java.version>
 		<!-- Remplacer source/target par maven.compiler.release -->
-		<maven.compiler.release>25</maven.compiler.release>
+		<maven.compiler.release>21</maven.compiler.release>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<jjwt.version>0.12.6</jjwt.version>
@@ -162,7 +162,7 @@
 						</path>
 					</annotationProcessorPaths>
 				</configuration>
-			</plugin>			
+			</plugin>
 		</plugins>
 	</build>
 </project>

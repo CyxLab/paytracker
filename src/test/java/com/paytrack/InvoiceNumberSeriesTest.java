@@ -25,7 +25,7 @@ public class InvoiceNumberSeriesTest extends AbstractIntegrationTest {
 
     @Autowired
     private InvoiceNumberGenerator generator;
-    
+
     /**
      * Test: Simulates 20 concurrent invoice creation requests for the same tenant and financial year
      * to verify thread-safety, uniqueness, and strict sequential continuity without gaps.

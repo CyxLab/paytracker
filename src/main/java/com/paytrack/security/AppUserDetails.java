@@ -12,7 +12,7 @@ import java.util.UUID;
 public class AppUserDetails implements UserDetails {
 
     /**
-	 * 
+	 *
 	 */
 	private static final long serialVersionUID = 1L;
 	private final Long userId;

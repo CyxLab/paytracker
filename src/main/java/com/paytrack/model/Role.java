@@ -7,5 +7,3 @@ public enum Role {
     COLLECTOR,
     READ_ONLY
 }
-
-

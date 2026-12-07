@@ -1,8 +1,11 @@
+
 package com.paytrack.model;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -15,7 +18,7 @@ public class Invoice {
 
     @Column(name = "invoice_number", nullable = false)
     private Integer invoiceNumber;
-    
+
     @Column(name = "tenant_id", nullable = false, columnDefinition = "uuid")
     private UUID tenantId;
 
@@ -28,26 +31,85 @@ public class Invoice {
     @Column(nullable = false, length = 20)
     private String status;
 
+    @Column(nullable = false, length = 3)
+    private String currency;
+
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
     private OffsetDateTime createdAt;
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    @OneToMany(
+        mappedBy = "invoice",
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
+    private List<InvoiceLineItem> lines = new ArrayList<>();
 
-    public UUID getTenantId() { return tenantId; }
-    public void setTenantId(UUID tenantId) { this.tenantId = tenantId; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getCustomer() { return customer; }
-    public void setCustomer(String customer) { this.customer = customer; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public BigDecimal getAmount() { return amount; }
-    public void setAmount(BigDecimal amount) { this.amount = amount; }
+    public Integer getInvoiceNumber() {
+        return invoiceNumber;
+    }
 
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+    public void setInvoiceNumber(Integer invoiceNumber) {
+        this.invoiceNumber = invoiceNumber;
+    }
 
-    public OffsetDateTime getCreatedAt() { return createdAt; }
+    public UUID getTenantId() {
+        return tenantId;
+    }
 
-    public Integer getInvoiceNumber() { return invoiceNumber; }
-    public void setInvoiceNumber(Integer invoiceNumber) { this.invoiceNumber = invoiceNumber; }
+    public void setTenantId(UUID tenantId) {
+        this.tenantId = tenantId;
+    }
+
+    public String getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(String customer) {
+        this.customer = customer;
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(String currency) {
+        this.currency = currency;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public List<InvoiceLineItem> getLines() {
+        return lines;
+    }
+
+    public void addLine(InvoiceLineItem line) {
+        lines.add(line);
+        line.setInvoice(this);
+    }
 }

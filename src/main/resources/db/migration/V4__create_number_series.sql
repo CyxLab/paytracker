@@ -8,6 +8,6 @@ CREATE TABLE number_series (
         UNIQUE (tenant_id, financial_year)
 );
 
-INSERT INTO number_series ( tenant_id, financial_year, current_value) VALUES 
+INSERT INTO number_series ( tenant_id, financial_year, current_value) VALUES
 ('11111111-1111-1111-1111-111111111111', '2026', 2),
 ( '22222222-2222-2222-2222-222222222222', '2026', 1);

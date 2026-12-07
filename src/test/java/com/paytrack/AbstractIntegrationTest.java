@@ -27,7 +27,7 @@ public abstract class AbstractIntegrationTest {
 
 	// Base PostgreSQL Testcontainer definition using the lightweight Alpine 15 image
     private static final PostgreSQLContainer<?> POSTGRE_SQL_CONTAINER = new PostgreSQLContainer<>("postgres:15-alpine");
-	
+
     /**
      * Singleton PostgreSQL container instance shared across all subclasses extending AbstractIntegrationTest.
      * The @ServiceConnection annotation automatically configures Spring Boot's DataSource
