@@ -500,7 +500,23 @@ Legend: done / partial / not started
 
 ---
 
-## 11. How to run (for the reviewer)
+## 11. Phase 2 Functional Requirements
+
+The following eight functional requirements are taken from Section 4.1 of the PayTrack Phase 2 Requirements document.
+
+| Requirement ID | Requirement Name |
+|---|---|
+| FR-2.01 | Payments |
+| FR-2.02 | Allocation |
+| FR-2.03 | Online payments |
+| FR-2.04 | Bank statement import |
+| FR-2.05 | Reminders |
+| FR-2.06 | Customer portal |
+| FR-2.07 | Statements |
+| FR-2.08 | Client-specific requirement |
+
+
+## 12. How to run (for the reviewer)
 
 ```bash
 docker compose up -d postgres
