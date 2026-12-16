@@ -5,10 +5,12 @@ CREATE TABLE payment (
     amount NUMERIC(10, 2) NOT NULL,
     payment_method VARCHAR(30) NOT NULL,
     reference VARCHAR(100),
+    gateway_event_id VARCHAR(255),
     payment_date TIMESTAMP NOT NULL DEFAULT NOW(),
     value_date DATE NOT NULL,
     status VARCHAR(20) NOT NULL DEFAULT 'RECEIVED',
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CONSTRAINT uq_payment_gateway_event_id UNIQUE (gateway_event_id),
     CONSTRAINT chk_payment_currency CHECK (currency IN ('EUR','USD','GBP','XAF','CAD'))
 );
 
