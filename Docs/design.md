@@ -541,3 +541,15 @@ Tests:
 mvn clean test
 # -> Tests run: 4, Failures: 0
 ```
+
+
+
+
+## FR-2.08: Client-specific rule
+
+**Client:** Zephyrine Solar Works LLP
+
+**Rule:**
+> Payments may be split across a customer's project sites: each invoice belongs to one site, and a payment received for a site can only be allocated to invoices of that same site, never to another site's invoices.
+
+**Status:** Requirement noted. Implementation planned in Phase 2.
