@@ -4,7 +4,7 @@
 |---|---|
 | **Document ID** | LV-JAVA-PAYTRACK-P1-DESIGN |
 | **Version** | 1.0 |
-| **Issue date** | 15 Nov 2026 |
+| **Issue date** | 15 Nov 2026 |``
 | **Author** | Ultra Tech |
 | **Audience** | Mentor, reviewers |
 | **Related** | PayTrack PRD Phase 1 (LV-JAVA-PAYTRACK-P1) |
@@ -494,8 +494,7 @@ Per PRD 4.3: general-ledger accounting, GST return filing, inventory, payroll.
 | NFR-08 Security | done | BCrypt, JWT, env var |
 | NFR-09 Audit | not started | - |
 | NFR-10 Testing | done | `TenantIsolationTest` (4 tests) |
-| NFR-11 Documentation | done | this file |
-
+| NFR-11 Documentation | done | this file |`
 Legend: done / partial / not started
 
 ---
@@ -512,8 +511,33 @@ curl -X POST http://localhost:8080/api/v1/auth/login \
   -d '{"username":"alice","password":"Passw0rd!"}'
 ```
 
+## 12. Payment model
+
+- Har payment ek customer aur ek tenant se linked hogi, amount NUMERIC(15,2) mein store hoga aur currency code saath rahega.
+- Payment ka status (received, partially allocated, fully allocated) invoice ke status se alag track hoga.
+- Payment table ka schema Flyway migration se banega, existing migrations edit nahi honge.
+
+## 13. Allocation rules
+
+- Payment ko sirf usi tenant ke invoices par allocate kiya ja sakta hai.
+- Allocated total payment amount se zyada nahi hoga, aur invoice ka allocated total uske outstanding se zyada nahi hoga.
+- Client ka extra rule (credit hold) allocation ke time check hoga: hold wale customer ke allocation status ko invoice par dikhana hoga.
+
+## 14. Matching rules
+
+- Payment ko invoice se pehle invoice number (format: 2026-27/INV/00042) se match kiya jayega.
+- Number na mile to customer aur amount se suggest hoga, lekin auto-allocate nahi hoga.
+- Jo payment match na ho, woh unallocated balance mein rakha jayega.
+
+## 15. Message flows
+
+- Gateway webhook aata hai, raw body par signature verify hota hai, invalid signature reject hota hai.
+- Event ki unique ID Redis mein idempotency key ke roop mein check hoti hai, duplicate event par payment nahi banta.
+- Payment save hota hai, phir allocation rules chalte hain, aur invoice status update hota hai.
+
+
 Tests:
-```bash
+```bash``
 mvn clean test
 # -> Tests run: 4, Failures: 0
 ```
