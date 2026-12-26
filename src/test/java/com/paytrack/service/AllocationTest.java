@@ -61,4 +61,28 @@ public class AllocationTest {
         assert invoices.get(0)[4].equals("PAID");    // status PAID
         assert onAccountBalance == 50.00;            // on-account balance = 50
     } 
+    
+    // Competition: two payments allocated to the same invoice at the same time → balanceDue cannot become negative
+    @Test
+    void manageAllocationsConcurrence() throws Exception {
+        List<Object[]> invoices = new ArrayList<>();
+        invoices.add(new Object[]{"11111111-1111-1111-1111-111111111116", 6, "A-Customer-6", 100.00, "ISSUED"});
+
+        double paymentAmount1 = 80.00;
+        double paymentAmount2 = 50.00;
+
+        // Simulate concurrent allocation
+        Thread thread1 = new Thread(() -> allocationService.allocatePaymentAcrossInvoices(invoices, paymentAmount1));
+        Thread thread2 = new Thread(() -> allocationService.allocatePaymentAcrossInvoices(invoices, paymentAmount2));
+
+        thread1.start();
+        thread2.start();
+
+        thread1.join();
+        thread2.join();
+
+        // Assertions to verify the allocation results
+        assert invoices.get(0)[3].equals(0.00);      // balance due should not be negative
+        assert invoices.get(0)[4].equals("PAID");    // status should be PAID
+    }     
 }
