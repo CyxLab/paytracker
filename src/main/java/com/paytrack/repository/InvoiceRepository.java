@@ -9,4 +9,5 @@ import java.util.UUID;
 public interface InvoiceRepository extends JpaRepository<Invoice, Long> {
     List<Invoice> findAllByTenantId(UUID tenantId);
     Optional<Invoice> findTopByOrderByInvoiceNumberDesc();
+    List<Invoice> findOpenByCustomerOrderByDueDateAsc(UUID customerId);
 }
