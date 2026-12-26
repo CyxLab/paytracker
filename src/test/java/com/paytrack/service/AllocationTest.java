@@ -47,4 +47,18 @@ public class AllocationTest {
         assert invoices.get(0)[3].equals(600.00); // Invoice balance due updated to 600.00
         assert invoices.get(0)[4].equals("PARTIALLY_PAID"); // Invoice status updated to PARTIALLY_PAID     
     }
+
+    // Solde de compte courant : 1 facture de 100, paiement de 150 → allocation de 100, onAccountBalance=50
+    @Test
+    void manageAllocationsSeeCurrentAccountBalance() throws Exception {
+        List<Object[]> invoices = new ArrayList<>();
+        invoices.add(new Object[]{"11111111-1111-1111-1111-111111111115", 5, "A-Customer-5", 100.00, "ISSUED"});
+
+        double paymentAmount = 150.00;
+        double onAccountBalance = allocationService.allocatePaymentAcrossInvoices(invoices, paymentAmount);
+
+        assert invoices.get(0)[3].equals(0.00);      // balance due = 0
+        assert invoices.get(0)[4].equals("PAID");    // status PAID
+        assert onAccountBalance == 50.00;            // on-account balance = 50
+    } 
 }
