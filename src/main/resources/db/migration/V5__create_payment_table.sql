@@ -8,7 +8,7 @@ CREATE TABLE payment (
     payment_date TIMESTAMP NOT NULL DEFAULT NOW(),
     value_date DATE NOT NULL,
     status VARCHAR(20) NOT NULL DEFAULT 'RECEIVED',
-    unallocated_amount NUMERIC(19,4) NOT NULL,
+    unallocated_amount NUMERIC(19,4) NOT NULL CHECK (unallocated_amount >= 0),
     idempotency_key VARCHAR(100),
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     UNIQUE (org_id, reference, payment_method),
