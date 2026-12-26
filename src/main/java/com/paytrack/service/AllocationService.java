@@ -14,6 +14,7 @@ public class AllocationService {
             } else {
                 // Partially allocate the invoice
                 invoice[3] = invoiceAmount - paymentAmount; // Update balance due
+                invoice[4] = "PARTIALLY_PAID"; // Update status to PARTIALLY_PAID
                 paymentAmount = 0;
                 break; // No more payment left to allocate
             }

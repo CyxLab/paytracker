@@ -27,6 +27,24 @@ public class AllocationTest {
         assert invoices.get(0)[4].equals("PAID"); // First invoice fully paid
         assert invoices.get(1)[4].equals("PAID"); // Second invoice fully paid
         assert invoices.get(2)[3].equals(250.00); // Third invoice balance due updated to 250.00
-        assert invoices.get(2)[4].equals("ISSUED"); // Third invoice status remains ISSUED
+        assert invoices.get(2)[4].equals("PARTIALLY_PAID"); // Third invoice status updated to PARTIALLY_PAID
+    }
+
+    @Test 
+    void manageAllocationsForPartielPayment() throws Exception {
+        // Partial Payment: Invoice of 1000, 
+        // payment of 400 → allocation of 400, 
+        // balanceDue=600, status PARTIALLY_PAID
+        List<Object[]> invoices = new ArrayList<>();
+        invoices.add(new Object[]{"11111111-1111-1111-1111-111111111114", 4, "A-Customer-4", 1000.00, "ISSUED"});
+
+        // Simulate a payment of 350.00 that needs to be allocated across the three invoices
+        double paymentAmount = 400.00;
+
+        allocationService.allocatePaymentAcrossInvoices(invoices, paymentAmount);
+
+        //Assertions to verify the allocation results
+        assert invoices.get(0)[3].equals(600.00); // Invoice balance due updated to 600.00
+        assert invoices.get(0)[4].equals("PARTIALLY_PAID"); // Invoice status updated to PARTIALLY_PAID     
     }
 }
