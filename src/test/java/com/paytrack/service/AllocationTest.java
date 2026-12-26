@@ -1,0 +1,32 @@
+package com.paytrack.service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.junit.jupiter.api.Test;
+
+public class AllocationTest {
+    private AllocationService allocationService = new AllocationService();
+
+    @Test
+    void manageAllocationsForPaymentForMultipleInvoices() throws Exception {
+        List<Object[]> invoices = new ArrayList<>();
+        invoices.add(new Object[]{"11111111-1111-1111-1111-111111111111", 1, "A-Customer-1", 100.00, "ISSUED"});
+        invoices.add(new Object[]{"11111111-1111-1111-1111-111111111112", 2, "A-Customer-2", 200.00, "ISSUED"});
+        invoices.add(new Object[]{"11111111-1111-1111-1111-111111111113", 3, "A-Customer-3", 300.00, "ISSUED"});
+
+        // Simulate a payment of 350.00 that needs to be allocated across the three invoices
+        double paymentAmount = 350.00;
+
+        // One payment for multiple invoices : 3 invoices (100, 200, 300), 
+        // payment of 350 → allocation 100+200+50, the third invoice balanceDue=250
+
+        allocationService.allocatePaymentAcrossInvoices(invoices, paymentAmount);
+
+        //Assertions to verify the allocation results
+        assert invoices.get(0)[4].equals("PAID"); // First invoice fully paid
+        assert invoices.get(1)[4].equals("PAID"); // Second invoice fully paid
+        assert invoices.get(2)[3].equals(250.00); // Third invoice balance due updated to 250.00
+        assert invoices.get(2)[4].equals("ISSUED"); // Third invoice status remains ISSUED
+    }
+}
