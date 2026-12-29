@@ -2,6 +2,7 @@ package com.paytrack.model;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
@@ -28,6 +29,9 @@ public class Invoice {
     @Column(nullable = false, length = 20)
     private String status;
 
+    @Column(name = "due_date", nullable = false)
+    private LocalDate dueDate;
+
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
     private OffsetDateTime createdAt;
 
@@ -50,4 +54,7 @@ public class Invoice {
 
     public Integer getInvoiceNumber() { return invoiceNumber; }
     public void setInvoiceNumber(Integer invoiceNumber) { this.invoiceNumber = invoiceNumber; }
+
+    public LocalDate getDueDate() { return dueDate; }
+    public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }    
 }
